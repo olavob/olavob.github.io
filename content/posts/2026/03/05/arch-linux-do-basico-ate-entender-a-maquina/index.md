@@ -3,6 +3,7 @@ date: 2026-03-05T16:08:42-03:00
 draft: false
 title: "Arch Linux: Do Básico Até Entender a Máquina (com todos os porquês)"
 comments: true
+featured: true
 ---
 
 Nesse post vou mostrar passo a passo da instalação do [Arch Linux](https://archlinux.org/), levando em consideração que vou seguir o tutorial do [ArchWIKI](https://wiki.archlinux.org/title/Main_page) e explicarei algumas armadilhas que um iniciante iria facilmente cair. 

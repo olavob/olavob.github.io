@@ -1,0 +1,31 @@
+{{- /* Uso: {{< post-cards limit="6" featured="true" skip_featured="true" hero="true" >}} */ -}}
+{{- $limit := .Get "limit" | default 6 | int -}}
+{{- $all := where site.RegularPages "Section" "posts" -}}
+{{- $pages := $all -}}
+{{- if eq (.Get "featured") "true" -}}
+  {{- $pages = where $all "Params.featured" true -}}
+{{- else if eq (.Get "skip_featured") "true" -}}
+  {{- $pages = complement (where $all "Params.featured" true) $all -}}
+{{- end -}}
+{{- $pages = first $limit (sort $pages "Date" "desc") -}}
+
+{{- with $pages }}
+<div class="post-grid{{ if eq ($.Get "hero") "true" }} hero{{ end }}">
+  {{- range . }}
+  <a class="post-card" href="{{ .RelPermalink }}">
+    <div class="post-card-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      <span>· {{ .ReadingTime }} min de leitura</span>
+    </div>
+    <div class="post-card-title">{{ .Title }}</div>
+    <div class="post-card-desc">
+      {{- with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 160 }}{{ end -}}
+    </div>
+    {{- with .Params.tags }}
+    <div class="post-card-tags">{{ range first 3 . }}<span>{{ . }}</span>{{ end }}</div>
+    {{- end }}
+    <span class="post-card-cta">Ler post →</span>
+  </a>
+  {{- end }}
+</div>
+{{- end }}

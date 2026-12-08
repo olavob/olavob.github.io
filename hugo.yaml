@@ -1,5 +1,5 @@
 # Hugo configuration file
-title: olavob.github.io
+title: OlavoBilac
 locale: "pt-BR"
 defaultContentLanguage: "pt-br"
 baseURL: "https://olavob.github.io"

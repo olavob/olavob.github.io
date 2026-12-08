@@ -3,6 +3,7 @@ date: 2026-08-27T02:53:01-03:00
 draft: false
 title: "WSL2: Setup para Dev no Windows, Configurando e Instalando Arch Linux"
 comments: true
+featured: true
 ---
 
 ## Introdução
